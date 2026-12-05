@@ -6,6 +6,9 @@
 # dotenv files
 .env
 
+#Generated text reports
+*.txt
+
 # User-specific files
 *.rsuser
 *.suo

@@ -1,5 +1,5 @@
-﻿Console.WriteLine("Hola Alumnos de Galaxy Training!");
-Console.WriteLine("================================");
+﻿EscribirMensaje("Hola Alumnos de Galaxy Training!");
+EscribirMensaje("=================================");
 
 int stock = 10;
 const decimal precio = 25m;
@@ -9,34 +9,34 @@ string? opcion;
 List<int> ventas = new();
 
 do{
-    Console.WriteLine("1. Venta | 2. Resumen | 3. Historial | 4. Exportar | 5. Leer Reportes | 0. Salir");
+    EscribirMensaje("1. Venta | 2. Resumen | 3. Historial | 4. Exportar | 5. Leer Reporte | 0. Salir");
     opcion = Console.ReadLine();
 
     switch(opcion)
     {
         case "1":
-            Console.Write("Catidad: ");
+            EscribirMensaje("Cantidad: ", nuevaLinea: false);
             if(!int.TryParse(Console.ReadLine(), out int cantidad) || cantidad <= 0 || cantidad > stock)
             {
-                Console.WriteLine("Cantidad inválida o sin Stock");
+                EscribirMensaje("Cantidad inválida o sin stock");
                 break;
             }
 
             stock -= cantidad;
             total += cantidad * precio;
             ventas.Add(cantidad);
-            Console.WriteLine($"Venta realizada: {cantidad} unidades");
+            EscribirMensaje("Venta registrada");
             break;
         case "2":
-            Console.WriteLine($"Stock: {stock}");
-            Console.WriteLine($"Total: S/. {total:F2}");
+            EscribirMensaje($"Stock: {stock}");
+            EscribirMensaje($"Total: S/ {total:F2}");
             break;
         case "3":
             foreach(var venta in ventas)
             {
-                Console.WriteLine($"Venta: {venta} unidades");
+                EscribirMensaje($"Venta: {venta} unidades");
             }
-            Console.WriteLine($"Operaciones realizadas: {ventas.Count}");
+            EscribirMensaje($"Operaciones: {ventas.Count}");
             List<int> grandes = new();
             foreach(int venta in ventas)
             {
@@ -47,7 +47,7 @@ do{
             }
             grandes.Sort();
             grandes.Reverse();
-            Console.WriteLine(string.Join(", ", grandes));
+            EscribirMensaje(string.Join(", ", grandes));
             break;
         case "4":
             try
@@ -61,49 +61,64 @@ do{
                     writer.WriteLine($"Total: S/. {total:F2}");
                 }
 
-                Console.ForegroundColor = ConsoleColor.DarkCyan;
-                Console.WriteLine("Reporte Guardado");
-                Console.ForegroundColor = ConsoleColor.Gray;
+                EscribirMensaje("Reporte guardado");
             }
             catch (IOException)
             {
-                Console.WriteLine($"Error E/S");
+                EscribirMensaje($"Error E/S");
             }
             catch (UnauthorizedAccessException)
             {
-                Console.WriteLine($"Acceso denegado");
+                EscribirMensaje("Acceso denegado");
             }
             break;
         case "5":
             try
             {
-                Console.ForegroundColor = ConsoleColor.DarkGreen;
-                Console.WriteLine("==INICIO DEL ARCHIVO DE REPORTE==");
-                Console.WriteLine(File.ReadAllText("ventas.txt"));
-                Console.WriteLine("==FIN DEL ARCHIVO DE REPORTE==");
-                Console.ResetColor();
+                EscribirMensaje("==INICIO DEL ARCHIVO DE REPORTE==");
+                EscribirMensaje(File.ReadAllText("ventas.txt"));
+                EscribirMensaje("==FIN DEL ARCHIVO DE REPORTE==");
             }
             catch (FileNotFoundException)
             {
-                Console.WriteLine($"Archivo no encontrado");
+                EscribirMensaje("Primero exporta el reporte");
             }
             catch (UnauthorizedAccessException)
             {
-                Console.WriteLine($"Acceso denegado");
+                EscribirMensaje("Acceso denegado");
             }
             catch (IOException)
             {
-                Console.WriteLine($"Error de Lectura");
+                EscribirMensaje("Error de lectura");
             }
             break;
         case "0":
         case null:
-            Console.WriteLine("Programa Finalizado!");
+            EscribirMensaje("Programa finalizado.");
             break;
         default:
-            Console.WriteLine("Opción no válida");
+            EscribirMensaje("Opcion inválida");
             break;
     }
 
 }
 while(opcion is not null && opcion != "0");
+
+
+static void EscribirMensaje(string mensaje, bool nuevaLinea = true)
+{
+    ConsoleColor colorAnterior = Console.ForegroundColor;
+
+    try
+    {
+        Console.ForegroundColor = ConsoleColor.Cyan;
+        if (nuevaLinea)
+            Console.WriteLine(mensaje);
+        else
+            Console.Write(mensaje);
+    }
+    finally
+    {
+        Console.ForegroundColor = colorAnterior;
+    }
+}
