@@ -1,36 +1,41 @@
 ﻿Console.WriteLine("Hola Alumnos de Galaxy Training!");
 Console.WriteLine("================================");
 
-string producto = "Teclado";
-int cantidad = 2;
-decimal precio = 80.99m;
-decimal total = cantidad * precio;
+int stock = 10;
+const decimal precio = 25m;
+decimal total = 0m;
+string? opcion;
 
-Console.WriteLine($"El precio del {producto} es un Total: S/{total:F2} ");
+do{
+    Console.WriteLine("1. Venta | 2. Resumen | 0. Salir");
+    opcion = Console.ReadLine();
 
-DateTime fechaActual = DateTime.Now;
-Console.WriteLine($"La fecha de hoy es: {fechaActual:G}");
-Console.WriteLine($"La fecha de hoy es: {fechaActual:dd/MM/yyyy}");
+    switch(opcion)
+    {
+        case "1":
+            Console.Write("Catidad: ");
+            if(!int.TryParse(Console.ReadLine(), out int cantidad) || cantidad <= 0 || cantidad > stock)
+            {
+                Console.WriteLine("Cantidad inválida o sin Stock");
+                break;
+            }
 
+            stock -= cantidad;
+            total += cantidad * precio;
+            Console.WriteLine($"Venta realizada: {cantidad} unidades");
+            break;
+        case "2":
+            Console.WriteLine($"Stock: {stock}");
+            Console.WriteLine($"Total: s/. {total:F2}");
+            break;
+        case "0":
+        case null:
+            Console.WriteLine("Programa Finalizado!");
+            break;
+        default:
+            Console.WriteLine("Opción no válida");
+            break;
+    }
 
-Console.WriteLine("================================");
-
-int unidades = 2;
-decimal unidadesDecimal = unidades;
-int entero = (int)3.9m;
-Console.WriteLine($"El entero es: {entero}");
-
-entero = Convert.ToInt32(3.9m);
-Console.WriteLine($"El valor nuevo de entero es: {entero}");
-
-Console.Write("Ingrese un número entero: ");
-string? entrada = Console.ReadLine();
-bool esValido = int.TryParse(entrada, out entero);
-if (esValido)
-{
-    Console.WriteLine($"El valor ingresado es: {entero}");
 }
-else
-{
-    Console.WriteLine("El valor ingresado no es un número válido.");
-}
+while(opcion is not null && opcion != "0");
