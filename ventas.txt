@@ -1,0 +1,12 @@
+Cantidad: 3
+Cantidad: 1
+Cantidad: 4
+Cantidad: 2
+Total: S/. 250.00
+Cantidad: 4
+Cantidad: 3
+Cantidad: 2
+Total: S/. 225.00
+Cantidad: 3
+Cantidad: 5
+Total: S/. 200.00
