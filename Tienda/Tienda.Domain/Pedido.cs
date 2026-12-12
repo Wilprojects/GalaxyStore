@@ -7,7 +7,9 @@ namespace Tienda.Domain
 {
     public class Pedido
     {
-        private readonly List<LinePedido> _lineas = new();
+        private readonly List<LineaPedido> _lineas = new();
+
+        public List<LineaPedido> Lineas => _lineas;
 
         public void Agregar(Producto producto)
         => Agregar(producto, 1);
@@ -20,7 +22,7 @@ namespace Tienda.Domain
                 throw new ArgumentException("La cantidad es inválida");
             }
 
-            _lineas.Add(new LinePedido(producto.Nombre, producto.Precio, cantidad));
+            _lineas.Add(new LineaPedido(producto.Nombre, producto.Precio, cantidad));
         }
 
         public decimal Total(IDescuento descuento)
@@ -30,11 +32,13 @@ namespace Tienda.Domain
                 throw new InvalidOperationException("El pedido no tiene líneas");
             }
 
-            decimal subtotal = 0;
-            foreach(var linea in _lineas)
-            {
-                subtotal += linea.Subtotal;
-            }
+            // decimal subtotal = 0;
+            // foreach(var linea in _lineas)
+            // {
+            //     subtotal += linea.Subtotal;
+            // }
+
+            decimal subtotal = _lineas.Sum(linea => linea.Subtotal);  //Programación funcional
 
             decimal monto = descuento.Calcular(subtotal);
 

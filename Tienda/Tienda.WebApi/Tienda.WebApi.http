@@ -1,0 +1,11 @@
+@Tienda.WebApi_HostAddress = http://localhost:5115
+
+GET {{Tienda.WebApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Tienda.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
