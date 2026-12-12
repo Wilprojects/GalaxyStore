@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Tienda.ConsoleApp/Tienda.ConsoleApp.csproj" />
+  <Project Path="Tienda.Domain/Tienda.Domain.csproj" />
+</Solution>
